@@ -78,8 +78,8 @@ final class ApiClient {
                     new URL(address).openConnection();
             connection.setRequestMethod("POST");
             // Thời gian chờ dài hơn để chịu được lần khởi động chậm trên cloud.
-            connection.setConnectTimeout(30000);
-            connection.setReadTimeout(30000);
+            connection.setConnectTimeout(60000);
+            connection.setReadTimeout(60000);
             connection.setRequestProperty(
                     "Content-Type", "application/json; charset=UTF-8");
 

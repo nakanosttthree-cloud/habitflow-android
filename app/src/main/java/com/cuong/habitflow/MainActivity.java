@@ -51,13 +51,13 @@ public class MainActivity extends AppCompatActivity {
     // Đổi địa chỉ API ở một chỗ này khi cần.
     // localhost chạy được khi đã chạy: adb reverse tcp:3000 tcp:3000
     static final String API_URL =
-            "http://10.0.2.2:3000/api/habits";
-    // Android 17 trở lên: kết nối tới 10.0.2.2 cần quyền mạng cục bộ.
-    private static final String LOCAL_NETWORK_PERMISSION =
-            "android.permission.ACCESS_LOCAL_NETWORK";
-    private static final int REQUEST_LOCAL_NETWORK = 100;
+            "https://habitflow-backend-2.onrender.com/api/habits";
+    // Android 17 trở lên: kết nối tới  "https://habitflow-backend-2.onrender.com/api/habits"
+    /*private static final String LOCAL_NETWORK_PERMISSION =
+            "android.permission.ACCESS_LOCAL_NETWORK";*/
+    /*private static final int REQUEST_LOCAL_NETWORK = 100;
     private boolean askedLocalNetwork = false;
-
+*/
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
@@ -113,32 +113,21 @@ public class MainActivity extends AppCompatActivity {
         return text.substring(0, 1).toUpperCase() + text.substring(1);
     }
 
-    private boolean hasLocalNetworkAccess() {
+    /*private boolean hasLocalNetworkAccess() {
         return Build.VERSION.SDK_INT < 37
                 || ContextCompat.checkSelfPermission(
                 this, LOCAL_NETWORK_PERMISSION)
                 == PackageManager.PERMISSION_GRANTED;
-    }
+    }*/
 
     @Override
     protected void onResume() {
         super.onResume();
+
         findViewById(R.id.cardVerify).setVisibility(
                 Session.isEmailVerified(this) ? View.GONE : View.VISIBLE);
 
-        if (hasLocalNetworkAccess()) {
-            loadHabits();
-        } else if (!askedLocalNetwork) {
-            askedLocalNetwork = true;
-            ActivityCompat.requestPermissions(
-                    this,
-                    new String[]{LOCAL_NETWORK_PERMISSION},
-                    REQUEST_LOCAL_NETWORK);
-        } else {
-            txtStatus.setVisibility(View.VISIBLE);
-            txtStatus.setText("Cần cấp quyền \"Thiết bị ở gần\" cho app: "
-                    + "Cài đặt > Ứng dụng > HabitFlow > Quyền.");
-        }
+        loadHabits();
     }
     // Thanh thông báo nhỏ, nằm ngay trên nút "+ Thêm thói quen".
     private void showMessage(String message) {
@@ -164,8 +153,8 @@ public class MainActivity extends AppCompatActivity {
                 URL url = new URL(API_URL + "?date=" + todayString());
                 connection = ApiClient.open(this, url.toString());
                 connection.setRequestMethod("GET");
-                connection.setConnectTimeout(10000);
-                connection.setReadTimeout(10000);
+                connection.setConnectTimeout(60000);
+                connection.setReadTimeout(60000);
 
                 int statusCode = connection.getResponseCode();
                 if (statusCode == 401) {
