@@ -83,12 +83,16 @@ public class StatsActivity extends AppCompatActivity {
 
             try {
                 URL url = new URL(STATS_URL + "?date=" + todayString());
-                connection = (HttpURLConnection) url.openConnection();
+                connection = ApiClient.open(this, url.toString());
                 connection.setRequestMethod("GET");
                 connection.setConnectTimeout(10000);
                 connection.setReadTimeout(10000);
 
                 int statusCode = connection.getResponseCode();
+                if (statusCode == 401) {
+                    runOnUiThread(() -> Session.logout(this));
+                    return;
+                }
 
                 InputStream stream = statusCode >= 200
                         && statusCode < 300

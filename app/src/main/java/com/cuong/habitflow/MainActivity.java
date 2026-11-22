@@ -61,6 +61,14 @@ public class MainActivity extends AppCompatActivity {
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
+
+        // Chưa đăng nhập thì chuyển sang màn hình đăng nhập.
+        if (Session.getToken(this) == null) {
+            startActivity(new Intent(this, LoginActivity.class));
+            finish();
+            return;
+        }
+
         setContentView(R.layout.activity_main);
 
         txtStatus = findViewById(R.id.txtStatus);
@@ -70,13 +78,31 @@ public class MainActivity extends AppCompatActivity {
         progressToday = findViewById(R.id.progressToday);
         txtEmpty = findViewById(R.id.txtEmpty);
 
-        txtDate.setText(todayLabel());
+        txtDate.setText(todayLabel() + " · " + Session.getUsername(this));
 
         View btnAdd = findViewById(R.id.btnAdd);
         btnAdd.setOnClickListener(v ->
-                startActivity(new Intent(this, AddHabitActivity.class)));        View btnStats = findViewById(R.id.btnStats);
+                startActivity(new Intent(this, AddHabitActivity.class)));
+
+        View btnStats = findViewById(R.id.btnStats);
         btnStats.setOnClickListener(v ->
                 startActivity(new Intent(this, StatsActivity.class)));
+
+        View btnLogout = findViewById(R.id.btnLogout);
+        btnLogout.setOnClickListener(v -> confirmLogout());
+        View btnVerify = findViewById(R.id.btnVerify);
+        btnVerify.setOnClickListener(v ->
+                startActivity(new Intent(this, VerifyEmailActivity.class)));
+    }
+
+    private void confirmLogout() {
+        new AlertDialog.Builder(this)
+                .setTitle("Đăng xuất")
+                .setMessage("Đăng xuất khỏi tài khoản này?")
+                .setPositiveButton("Đăng xuất",
+                        (dialog, which) -> Session.logout(this))
+                .setNegativeButton("Hủy", null)
+                .show();
     }
 
     // Nhãn ngày ở đầu trang, ví dụ "Thứ Hai, 09/11".
@@ -97,6 +123,8 @@ public class MainActivity extends AppCompatActivity {
     @Override
     protected void onResume() {
         super.onResume();
+        findViewById(R.id.cardVerify).setVisibility(
+                Session.isEmailVerified(this) ? View.GONE : View.VISIBLE);
 
         if (hasLocalNetworkAccess()) {
             loadHabits();
@@ -134,12 +162,16 @@ public class MainActivity extends AppCompatActivity {
 
             try {
                 URL url = new URL(API_URL + "?date=" + todayString());
-                connection = (HttpURLConnection) url.openConnection();
+                connection = ApiClient.open(this, url.toString());
                 connection.setRequestMethod("GET");
                 connection.setConnectTimeout(10000);
                 connection.setReadTimeout(10000);
 
                 int statusCode = connection.getResponseCode();
+                if (statusCode == 401) {
+                    runOnUiThread(() -> Session.logout(this));
+                    return;
+                }
 
                 InputStream stream = statusCode >= 200
                         && statusCode < 300
@@ -189,7 +221,7 @@ public class MainActivity extends AppCompatActivity {
 
             try {
                 URL url = new URL(API_URL + "/" + habitId + "/logs");
-                connection = (HttpURLConnection) url.openConnection();
+                connection = ApiClient.open(this, url.toString());
                 connection.setRequestMethod("POST");
                 connection.setConnectTimeout(10000);
                 connection.setReadTimeout(10000);
@@ -247,7 +279,7 @@ public class MainActivity extends AppCompatActivity {
 
             try {
                 URL url = new URL(API_URL + "/" + habitId);
-                connection = (HttpURLConnection) url.openConnection();
+                connection = ApiClient.open(this, url.toString());
                 connection.setRequestMethod("DELETE");
                 connection.setConnectTimeout(10000);
                 connection.setReadTimeout(10000);

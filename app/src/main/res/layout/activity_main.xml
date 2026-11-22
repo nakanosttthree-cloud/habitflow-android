@@ -21,13 +21,30 @@
             android:paddingTop="48dp"
             android:paddingEnd="20dp">
 
-            <TextView
-                android:id="@+id/txtDate"
-                android:layout_width="wrap_content"
+            <LinearLayout
+                android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:textColor="@color/hf_text_secondary"
-                android:textSize="14sp"
-                tools:text="Thứ Hai, 09/11" />
+                android:gravity="center_vertical"
+                android:orientation="horizontal">
+
+                <TextView
+                    android:id="@+id/txtDate"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:textColor="@color/hf_text_secondary"
+                    android:textSize="14sp"
+                    tools:text="Thứ Hai, 16/11 · cuong" />
+
+                <Button
+                    android:id="@+id/btnLogout"
+                    style="@style/Widget.Material3.Button.TextButton"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:minHeight="48dp"
+                    android:text="Đăng xuất"
+                    android:textColor="@color/hf_danger" />
+            </LinearLayout>
 
             <TextView
                 android:layout_width="wrap_content"
@@ -97,6 +114,49 @@
                 android:layout_gravity="end"
                 android:minHeight="48dp"
                 android:text="Xem thống kê tiến độ  ›" />
+            <com.google.android.material.card.MaterialCardView
+                android:id="@+id/cardVerify"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="12dp"
+                android:visibility="gone"
+                app:cardBackgroundColor="@color/hf_warning_bg"
+                app:cardCornerRadius="16dp"
+                app:cardElevation="0dp">
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical"
+                    android:padding="16dp">
+
+                    <TextView
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:text="Email của bạn chưa được xác thực"
+                        android:textColor="@color/hf_warning_text"
+                        android:textSize="15sp"
+                        android:textStyle="bold" />
+
+                    <TextView
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="4dp"
+                        android:text="Hãy xác thực để có thể lấy lại mật khẩu khi quên."
+                        android:textColor="@color/hf_warning_text"
+                        android:textSize="13sp" />
+
+                    <Button
+                        android:id="@+id/btnVerify"
+                        style="@style/Widget.Material3.Button.TextButton"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_gravity="end"
+                        android:minHeight="48dp"
+                        android:text="Xác thực ngay"
+                        android:textColor="@color/hf_warning_text" />
+                </LinearLayout>
+            </com.google.android.material.card.MaterialCardView>
             <TextView
                 android:id="@+id/txtStatus"
                 android:layout_width="match_parent"

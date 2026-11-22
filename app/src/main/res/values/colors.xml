@@ -9,4 +9,6 @@
     <color name="hf_success">#15803D</color>
     <color name="hf_danger">#B91C1C</color>
     <color name="hf_white_30">#4DFFFFFF</color>
+    <color name="hf_warning_bg">#FEF3C7</color>
+    <color name="hf_warning_text">#92400E</color>
 </resources>

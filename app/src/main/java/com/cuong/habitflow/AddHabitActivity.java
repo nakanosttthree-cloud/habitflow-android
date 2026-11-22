@@ -118,7 +118,7 @@ public class AddHabitActivity extends AppCompatActivity {
                         : MainActivity.API_URL;
 
                 URL url = new URL(address);
-                connection = (HttpURLConnection) url.openConnection();
+                connection = ApiClient.open(this, url.toString());
                 connection.setRequestMethod("POST");
                 connection.setConnectTimeout(10000);
                 connection.setReadTimeout(10000);
