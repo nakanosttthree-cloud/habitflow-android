@@ -83,6 +83,9 @@ public class MainActivity extends AppCompatActivity {
         View btnAdd = findViewById(R.id.btnAdd);
         btnAdd.setOnClickListener(v ->
                 startActivity(new Intent(this, AddHabitActivity.class)));
+        View btnTasks = findViewById(R.id.btnTasks);
+        btnTasks.setOnClickListener(v ->
+                startActivity(new Intent(this, TasksActivity.class)));
 
         View btnStats = findViewById(R.id.btnStats);
         btnStats.setOnClickListener(v ->

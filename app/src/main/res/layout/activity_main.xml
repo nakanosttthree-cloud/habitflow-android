@@ -106,14 +106,28 @@
                         app:trackThickness="8dp" />
                 </LinearLayout>
             </com.google.android.material.card.MaterialCardView>
-            <Button
-                android:id="@+id/btnStats"
-                style="@style/Widget.Material3.Button.TextButton"
-                android:layout_width="wrap_content"
+            <LinearLayout
+                android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_gravity="end"
-                android:minHeight="48dp"
-                android:text="Xem thống kê tiến độ  ›" />
+                android:gravity="end"
+                android:orientation="horizontal">
+
+                <Button
+                    android:id="@+id/btnTasks"
+                    style="@style/Widget.Material3.Button.TextButton"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:minHeight="48dp"
+                    android:text="Công việc  ›" />
+
+                <Button
+                    android:id="@+id/btnStats"
+                    style="@style/Widget.Material3.Button.TextButton"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:minHeight="48dp"
+                    android:text="Thống kê  ›" />
+            </LinearLayout>
             <com.google.android.material.card.MaterialCardView
                 android:id="@+id/cardVerify"
                 android:layout_width="match_parent"

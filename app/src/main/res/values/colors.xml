@@ -11,4 +11,10 @@
     <color name="hf_white_30">#4DFFFFFF</color>
     <color name="hf_warning_bg">#FEF3C7</color>
     <color name="hf_warning_text">#92400E</color>
+    <color name="hf_primary">#6650A4</color>
+    <color name="hf_on_primary">#FFFFFF</color>
+    <color name="hf_on_success">#FFFFFF</color>
+    <color name="hf_warning">#D97706</color>
+    <color name="hf_track">#E2E8F0</color>
+    <color name="hf_chip_future">#94A3B8</color>
 </resources>

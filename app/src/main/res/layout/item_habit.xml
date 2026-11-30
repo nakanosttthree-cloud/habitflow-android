@@ -60,6 +60,8 @@
                 android:layout_height="wrap_content"
                 android:layout_weight="1"
                 android:minHeight="48dp"
+                android:textColor="@color/hf_button_text"
+                app:backgroundTint="@color/hf_button_bg"
                 tools:text="Hoàn thành hôm nay" />
 
             <Button

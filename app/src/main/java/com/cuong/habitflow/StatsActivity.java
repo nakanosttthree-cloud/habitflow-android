@@ -12,6 +12,7 @@ import android.widget.TextView;
 import androidx.appcompat.app.AppCompatActivity;
 import androidx.core.content.ContextCompat;
 
+
 import com.google.android.material.progressindicator.LinearProgressIndicator;
 
 import org.json.JSONArray;
@@ -230,13 +231,14 @@ public class StatsActivity extends AppCompatActivity {
             if (done) {
                 background.setColor(
                         ContextCompat.getColor(this, R.color.hf_success));
-                chip.setTextColor(0xFFFFFFFF);
+                chip.setTextColor(
+                        ContextCompat.getColor(this, R.color.hf_on_success));
             } else {
-                background.setColor(0xFFE2E8F0);
-                chip.setTextColor(future
-                        ? 0xFFCBD5E1
-                        : ContextCompat.getColor(
-                        this, R.color.hf_text_secondary));
+                background.setColor(
+                        ContextCompat.getColor(this, R.color.hf_track));
+                chip.setTextColor(ContextCompat.getColor(this, future
+                        ? R.color.hf_chip_future
+                        : R.color.hf_text_secondary));
             }
 
             chip.setBackground(background);

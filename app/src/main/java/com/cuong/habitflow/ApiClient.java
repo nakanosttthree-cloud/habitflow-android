@@ -19,6 +19,9 @@ final class ApiClient {
     // Địa chỉ API xác thực, suy ra từ API_URL trong MainActivity.
     static final String AUTH_URL =
             MainActivity.API_URL.replace("/api/habits", "/api/auth");
+    // Địa chỉ API công việc.
+    static final String TASKS_URL =
+            MainActivity.API_URL.replace("/api/habits", "/api/tasks");
 
     private ApiClient() {
     }
@@ -111,7 +114,41 @@ final class ApiClient {
             }
         }
     }
+    // Gửi yêu cầu với phương thức bất kỳ, tự gắn mã đăng nhập.
+    static Result request(Context context, String method, String address,
+                          JSONObject body) throws Exception {
+        HttpURLConnection connection = null;
 
+        try {
+            connection = open(context, address);
+            connection.setRequestMethod(method);
+            connection.setConnectTimeout(60000);
+            connection.setReadTimeout(60000);
+
+            if (body != null) {
+                connection.setRequestProperty(
+                        "Content-Type", "application/json; charset=UTF-8");
+                connection.setDoOutput(true);
+
+                try (OutputStream os = connection.getOutputStream()) {
+                    os.write(body.toString()
+                            .getBytes(StandardCharsets.UTF_8));
+                }
+            }
+
+            int code = connection.getResponseCode();
+
+            InputStream stream = code >= 200 && code < 300
+                    ? connection.getInputStream()
+                    : connection.getErrorStream();
+
+            return new Result(code, readAll(stream));
+        } finally {
+            if (connection != null) {
+                connection.disconnect();
+            }
+        }
+    }
     private static String readAll(InputStream stream) throws IOException {
         if (stream == null) {
             return "";
